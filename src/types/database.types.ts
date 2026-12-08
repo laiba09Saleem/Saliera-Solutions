@@ -78,7 +78,6 @@ export interface NgoProfile {
   receiving_capacity: number | null
   preferred_food_categories: string[] | null
   verification_status: VerificationStatus
-  is_demo: boolean
   created_at: string
 }
 

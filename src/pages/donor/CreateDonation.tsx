@@ -42,7 +42,7 @@ export function CreateDonation() {
     storage_conditions: '',
     packaging_status: '',
     pickup_address: '',
-    city: 'Lahore',
+    city: '',
   })
 
   const set = (field: string, value: string) =>
@@ -77,7 +77,7 @@ export function CreateDonation() {
         storage_conditions: form.storage_conditions || undefined,
         packaging_status: form.packaging_status || undefined,
         pickup_address: form.pickup_address,
-        city: form.city,
+        city: form.city.trim(),
       })
       setSuccess(true)
       setTimeout(() => navigate(`/donor/donation/${created.id}`), 1200)
@@ -213,13 +213,14 @@ export function CreateDonation() {
           {/* City */}
           <div>
             <label className="label">City *</label>
-            <select className="input" value={form.city} onChange={e => set('city', e.target.value)}>
-              <option value="Lahore">Lahore</option>
-              <option value="Karachi">Karachi</option>
-              <option value="Islamabad">Islamabad</option>
-              <option value="Rawalpindi">Rawalpindi</option>
-              <option value="Faisalabad">Faisalabad</option>
-            </select>
+            <input
+              type="text"
+              className="input"
+              placeholder="Enter pickup city"
+              value={form.city}
+              onChange={e => set('city', e.target.value)}
+              required
+            />
           </div>
 
           {/* Submit */}

@@ -24,8 +24,8 @@ export function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-2">
-              <img src="/logo.svg" alt="RePlate" className="h-10 w-10" />
-              <span className="text-xl font-heading font-bold text-forest">RePlate</span>
+              <img src="/logo.svg" alt="Saliera Solutions" className="h-10 w-10" />
+              <span className="text-xl font-heading font-bold text-forest">Saliera Solutions</span>
             </div>
             <nav className="flex items-center gap-4 md:gap-8">
               <a href="#how-it-works" className="hidden md:inline text-darktext hover:text-fresh transition">How It Works</a>
@@ -264,7 +264,7 @@ export function LandingPage() {
             Ready to Make an Impact?
           </h2>
           <p className="text-lg text-mint mb-8">
-            Join RePlate and help turn surplus food into nourishment.
+            Join Saliera Solutions and help turn surplus food into nourishment.
           </p>
           <Link to="/register" className="btn bg-white text-forest hover:bg-mint inline-flex items-center gap-2 text-lg px-8 py-3 font-semibold shadow-lg">
             Get Started Today <ArrowRight className="w-5 h-5" />
@@ -276,8 +276,8 @@ export function LandingPage() {
       <footer className="bg-forest text-white py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
-            <img src="/logo.svg" alt="RePlate" className="h-8 w-8" />
-            <span className="text-lg font-heading font-bold">RePlate</span>
+            <img src="/logo.svg" alt="Saliera Solutions" className="h-8 w-8" />
+            <span className="text-lg font-heading font-bold">Saliera Solutions</span>
           </div>
           <p className="text-mint text-sm">Rescue More. Waste Less. Feed More.</p>
           <div className="flex gap-6 text-sm text-mint">

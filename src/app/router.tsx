@@ -22,25 +22,8 @@ import { VolunteerDashboard } from '@/pages/volunteer/VolunteerDashboard'
 // Admin pages
 import { AdminDashboard } from '@/pages/admin/AdminDashboard'
 
-const UnauthorizedPage = () => (
-  <div className="min-h-screen bg-offwhite flex items-center justify-center p-4">
-    <div className="text-center">
-      <h1 className="text-4xl font-heading font-bold text-coral mb-4">Unauthorized</h1>
-      <p className="text-gray-600 mb-6">You don't have permission to access this page.</p>
-      <a href="/" className="btn btn-primary">Go to Home</a>
-    </div>
-  </div>
-)
-
-const NotFoundPage = () => (
-  <div className="min-h-screen bg-offwhite flex items-center justify-center p-4">
-    <div className="text-center">
-      <h1 className="text-4xl font-heading font-bold text-darktext mb-4">Page Not Found</h1>
-      <p className="text-gray-600 mb-6">The page you're looking for doesn't exist.</p>
-      <a href="/" className="btn btn-primary">Go to Home</a>
-    </div>
-  </div>
-)
+// Status pages
+import { UnauthorizedPage, NotFoundPage } from '@/pages/StatusPages'
 
 export const router = createBrowserRouter([
   // ── Public ──────────────────────────────────────────────

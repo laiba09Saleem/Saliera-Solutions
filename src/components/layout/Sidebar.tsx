@@ -22,8 +22,8 @@ export function Sidebar({ navItems, roleName, onClose, mobileOpen }: SidebarProp
       {/* Logo */}
       <div className="flex items-center justify-between p-6 border-b border-fresh/20">
         <Link to="/" className="flex items-center gap-2">
-          <img src="/logo.svg" alt="RePlate" className="h-9 w-9" />
-          <span className="text-lg font-heading font-bold text-white">RePlate</span>
+          <img src="/logo.svg" alt="Saliera Solutions" className="h-9 w-9" />
+          <span className="text-lg font-heading font-bold text-white">Saliera Solutions</span>
         </Link>
         {onClose && (
           <button onClick={onClose} className="text-mint hover:text-white lg:hidden">

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { AppLayout } from '@/components/layout/AppLayout'
@@ -25,9 +25,7 @@ export function MyDonations() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
 
-  useEffect(() => { loadData() }, [profile])
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!profile) return
     try {
       setLoading(true)
@@ -40,7 +38,9 @@ export function MyDonations() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [profile])
+
+  useEffect(() => { loadData() }, [loadData])
 
   const filtered = filter === 'all'
     ? donations

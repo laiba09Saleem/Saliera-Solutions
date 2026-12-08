@@ -1,8 +1,8 @@
-# RePlate
+# Saliera Solutions
 
 **Live App:** [https://food-rescue-mu-eosin.vercel.app/](https://food-rescue-mu-eosin.vercel.app/)
 
-RePlate is a surplus food coordination platform that connects food donors, NGOs, volunteers, and administrators in one workflow. Instead of simply listing leftover food, it handles partial allocations across multiple organizations, volunteer pickup and food-safety checks, code-verified handovers, and reassignment when a pickup falls through.
+Saliera Solutions is a surplus food coordination platform that connects food donors, NGOs, volunteers, and administrators in one workflow. Instead of simply listing leftover food, it handles partial allocations across multiple organizations, volunteer pickup and food-safety checks, code-verified handovers, and reassignment when a pickup falls through.
 
 ---
 
@@ -81,7 +81,7 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 
 ### 3. Database Migrations
 
-In your Supabase SQL Editor, run the migration files in `supabase/migrations/` in numerical order (`001_initial_schema.sql` through `014_fix_safety_checks_rpc.sql`) to set up the tables, RLS policies, and transactional RPCs.
+In your Supabase SQL Editor, run the migration files in `supabase/migrations/` in numerical order (`001_initial_schema.sql` through `015_remove_demo_data.sql`) to set up the tables, RLS policies, and transactional RPCs.
 
 ### 4. Run Development Server
 

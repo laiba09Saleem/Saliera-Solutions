@@ -19,7 +19,7 @@ export function RegisterPage() {
   const [donorType, setDonorType] = useState('restaurant')
   const [receivingCapacity, setReceivingCapacity] = useState('100')
   const [transportType, setTransportType] = useState('motorcycle')
-  const [city, setCity] = useState('Lahore')
+  const [city, setCity] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [userId, setUserId] = useState<string | null>(null)
@@ -85,7 +85,7 @@ export function RegisterPage() {
           organization_name: organizationName || null,
           donor_type: donorType,
           address: address || null,
-          city: city,
+          city: city.trim(),
           verification_status: 'pending',
         })
         if (error) throw error
@@ -95,16 +95,15 @@ export function RegisterPage() {
           organization_name: organizationName,
           address: address || null,
           receiving_capacity: parseInt(receivingCapacity) || 100,
-          city: city,
+          city: city.trim(),
           verification_status: 'pending',
-          is_demo: false,
         })
         if (error) throw error
       } else if (role === 'volunteer') {
         const { error } = await supabase.from('volunteer_profiles').insert({
           user_id: userId,
           transport_type: transportType,
-          city: city,
+          city: city.trim(),
           availability_status: 'available',
         })
         if (error) throw error
@@ -154,8 +153,8 @@ export function RegisterPage() {
       {/* Top Navbar */}
       <header className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src="/logo.svg" alt="RePlate" className="h-9 w-9" />
-          <span className="text-xl font-heading font-bold text-white">RePlate</span>
+          <img src="/logo.svg" alt="Saliera Solutions" className="h-9 w-9" />
+          <span className="text-xl font-heading font-bold text-white">Saliera Solutions</span>
         </Link>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-mint/90">
           <Link to="/" className="hover:text-white transition">Home</Link>
@@ -183,7 +182,7 @@ export function RegisterPage() {
               <circle cx="136" cy="34" r="13" fill="#E9A23B" className="animate-pulse" />
               <path d="M136 40s-5.5-3.5-5.5-6.8a3 3 0 0 1 5.5-1.6 3 3 0 0 1 5.5 1.6c0 3.3-5.5 6.8-5.5 6.8z" fill="#FFFFFF" />
             </svg>
-            <h2 className="text-2xl font-heading font-bold mb-2">Join RePlate</h2>
+            <h2 className="text-2xl font-heading font-bold mb-2">Join Saliera Solutions</h2>
             <p className="text-sm text-mint/85 max-w-xs leading-relaxed">
               {step === 'account'
                 ? 'Create your account as a Donor, NGO, or Volunteer to start rescuing food.'
@@ -379,19 +378,15 @@ export function RegisterPage() {
                 )}
 
                 <div>
-                  <label className="label text-xs">City</label>
-                  <select
+                  <label className="label text-xs">City *</label>
+                  <input
+                    type="text"
                     className="input rounded-md py-2 text-sm"
+                    placeholder="Enter your city *"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     required
-                  >
-                    <option value="Lahore">Lahore</option>
-                    <option value="Karachi">Karachi</option>
-                    <option value="Islamabad">Islamabad</option>
-                    <option value="Rawalpindi">Rawalpindi</option>
-                    <option value="Faisalabad">Faisalabad</option>
-                  </select>
+                  />
                 </div>
 
                 <Button

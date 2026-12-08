@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { AppLayout } from '@/components/layout/AppLayout'
@@ -24,7 +24,6 @@ import {
   submitSafetyCheck,
 } from '@/services/volunteer.service'
 import { formatDateTime } from '@/lib/utils'
-import { supabase } from '@/lib/supabase'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts'
 
 const NAV_ITEMS = [
@@ -72,26 +71,17 @@ export function VolunteerDashboard() {
     ? 'history'
     : 'overview'
 
-  useEffect(() => {
-    loadData()
-  }, [profile])
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!profile) return
     try {
       setLoading(true)
-      let [vp, tasksData, assignmentsData] = await Promise.all([
+      const [vp, tasksData, assignmentsData] = await Promise.all([
         getVolunteerProfile(profile.id),
         getAvailableAssignments(),
         getVolunteerAssignments(''),
       ])
       if (!vp) {
-        const { data: createdVp } = await supabase
-          .from('volunteer_profiles')
-          .insert({ user_id: profile.id, city: 'Lahore', availability_status: 'available' })
-          .select()
-          .single()
-        vp = createdVp || null
+        setActionError('Volunteer profile not found. Please complete your profile registration.')
       }
       setVolunteerProfile(vp)
       setAvailableTasks(tasksData)
@@ -102,7 +92,11 @@ export function VolunteerDashboard() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [profile])
+
+  useEffect(() => {
+    loadData()
+  }, [loadData])
 
   const handleToggleAvailability = async () => {
     if (!volunteerProfile || volunteerProfile.availability_status === 'assigned') return
@@ -125,7 +119,7 @@ export function VolunteerDashboard() {
     setActionError(null)
     try {
       const { code } = await acceptAssignment(assignmentId, profile.id)
-      localStorage.setItem(`foodrescue_code_${assignmentId}`, code)
+      localStorage.setItem(`saliera_code_${assignmentId}`, code)
       setGeneratedCode(code)
       setShowCodeModal(true)
       await loadData()
@@ -233,9 +227,9 @@ export function VolunteerDashboard() {
               Deadline: {formatDateTime(assignment.donations.pickup_deadline)}
             </p>
           )}
-          {!isAvailableTask && (assignment.handover_code || localStorage.getItem(`foodrescue_code_${assignment.id}`)) && assignment.delivery_status !== 'delivered' && (
+          {!isAvailableTask && (assignment.handover_code || localStorage.getItem(`saliera_code_${assignment.id}`)) && assignment.delivery_status !== 'delivered' && (
             <p className="text-xs text-forest mt-1.5 font-mono bg-mint/40 inline-block px-2 py-0.5 rounded">
-              Handover Code: <strong>{assignment.handover_code || localStorage.getItem(`foodrescue_code_${assignment.id}`)}</strong>
+              Handover Code: <strong>{assignment.handover_code || localStorage.getItem(`saliera_code_${assignment.id}`)}</strong>
             </p>
           )}
         </div>
@@ -285,7 +279,7 @@ export function VolunteerDashboard() {
             onClick={() => {
               setSelectedAssignment(assignment)
               setDeliveredQty(assignment.matches?.allocated_quantity || 0)
-              setVerifyCode(assignment.handover_code || localStorage.getItem(`foodrescue_code_${assignment.id}`) || '')
+              setVerifyCode(assignment.handover_code || localStorage.getItem(`saliera_code_${assignment.id}`) || '')
               setShowVerifyModal(true)
             }}
           >
@@ -565,7 +559,7 @@ export function VolunteerDashboard() {
                     setActionLoading(true)
                     const { code } = await regenerateDeliveryCode(selectedAssignment.id)
                     setVerifyCode(code)
-                    localStorage.setItem(`foodrescue_code_${selectedAssignment.id}`, code)
+                    localStorage.setItem(`saliera_code_${selectedAssignment.id}`, code)
                     await loadData()
                   } catch (err: any) {
                     setActionError(err.message || 'Failed to generate new code')

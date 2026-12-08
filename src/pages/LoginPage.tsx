@@ -104,8 +104,8 @@ export function LoginPage() {
       {/* Top Navbar */}
       <header className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src="/logo.svg" alt="RePlate" className="h-9 w-9" />
-          <span className="text-xl font-heading font-bold text-white">RePlate</span>
+          <img src="/logo.svg" alt="Saliera Solutions" className="h-9 w-9" />
+          <span className="text-xl font-heading font-bold text-white">Saliera Solutions</span>
         </Link>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-mint/90">
           <Link to="/" className="hover:text-white transition">Home</Link>

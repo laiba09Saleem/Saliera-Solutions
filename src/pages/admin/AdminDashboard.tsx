@@ -373,18 +373,14 @@ export function AdminDashboard() {
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="card-2d flex items-center justify-between py-3.5 px-4">
-                    <span className="text-xs font-medium text-gray-600">Database</span>
-                    <StatusBadge status="active" />
+                    <span className="text-xs font-medium text-gray-600">Supabase Connection</span>
+                    <StatusBadge status={actionError ? 'failed' : 'active'} />
                   </div>
                   <div className="card-2d flex items-center justify-between py-3.5 px-4">
-                    <span className="text-xs font-medium text-gray-600">Auth Service</span>
-                    <StatusBadge status="active" />
-                  </div>
-                  <div className="card-2d flex items-center justify-between py-3.5 px-4">
-                    <span className="text-xs font-medium text-gray-600">Matching Engine</span>
-                    <StatusBadge status="active" />
+                    <span className="text-xs font-medium text-gray-600">Authenticated Admin Session</span>
+                    <StatusBadge status={profile ? 'verified' : 'pending'} />
                   </div>
                 </div>
               </>

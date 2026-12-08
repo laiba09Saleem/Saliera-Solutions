@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { StatCard } from '@/components/common/StatCard'
@@ -20,9 +20,7 @@ export function DonorImpact() {
   const [stats, setStats] = useState({ total: 0, completed: 0, active: 0, cancelled: 0, totalMeals: 0, rescuedMeals: 0 })
   const [chartData, setChartData] = useState<any[]>([])
 
-  useEffect(() => { loadData() }, [profile])
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!profile) return
     try {
       setLoading(true)
@@ -56,7 +54,9 @@ export function DonorImpact() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [profile])
+
+  useEffect(() => { loadData() }, [loadData])
 
   const COLORS = ['#2E8B68', '#143C36', '#E9A23B', '#D96B61', '#DCEFE6']
 

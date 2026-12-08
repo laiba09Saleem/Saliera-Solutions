@@ -8,7 +8,7 @@ function App() {
     return (
       <div className="min-h-screen bg-offwhite flex items-center justify-center p-6">
         <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-gray-100 p-8 text-center space-y-4">
-          <img src="/logo.svg" alt="RePlate" className="h-12 w-12 mx-auto" />
+          <img src="/logo.svg" alt="Saliera Solutions" className="h-12 w-12 mx-auto" />
           <h1 className="text-xl font-heading font-bold text-darktext">Configuration Required</h1>
           <p className="text-sm text-gray-600">
             Supabase environment variables (<code className="bg-gray-100 px-1.5 py-0.5 rounded">VITE_SUPABASE_URL</code> and{' '}

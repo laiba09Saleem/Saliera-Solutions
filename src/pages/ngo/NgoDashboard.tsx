@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { AppLayout } from '@/components/layout/AppLayout'
@@ -86,11 +86,7 @@ export function NgoDashboard() {
     ? 'history'
     : 'overview'
 
-  useEffect(() => {
-    loadData()
-  }, [profile])
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!profile) return
     try {
       setLoading(true)
@@ -115,7 +111,11 @@ export function NgoDashboard() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [profile])
+
+  useEffect(() => {
+    loadData()
+  }, [loadData])
 
   const handleCreateDemand = async () => {
     if (!ngoProfile) {
